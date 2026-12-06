@@ -1,0 +1,17 @@
+! Title: NEXSTREAM - Twitch Filter
+! Description: Activates the custom nexstream.js scriptlet resource in classic uBlock Origin (MV2) for Twitch ad mitigation.
+! Version: 0.1.4
+! License: Unlicensed (no distribution license defined)
+! Expires: 7 days
+!
+! Requirements:
+!   1. Use classic uBlock Origin (Manifest V2). uBlock Origin Lite is NOT supported.
+!   2. Configure userResourcesLocation in uBlock Origin advanced settings to point to a public URL hosting resources/nexstream.js.
+!   3. Do not combine simultaneously with other Twitch-specific ad blockers.
+
+! Primary rule (default mode: swap + strip fallback, log level warn)
+twitch.tv##+js(nexstream)
+
+! Optional debug rules (uncomment ONLY one line and comment the primary rule above if needed):
+! twitch.tv##+js(nexstream, swap, debug)
+! twitch.tv##+js(nexstream, strip, debug)
